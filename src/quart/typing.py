@@ -159,7 +159,10 @@ class TestHTTPConnectionProtocol(Protocol):
     async def __aenter__(self) -> TestHTTPConnectionProtocol: ...
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None: ...
 
     async def as_response(self) -> Response: ...
@@ -171,7 +174,10 @@ class TestWebsocketConnectionProtocol(Protocol):
     async def __aenter__(self) -> TestWebsocketConnectionProtocol: ...
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None: ...
 
     async def receive(self) -> str | bytes: ...
@@ -299,7 +305,10 @@ class TestClientProtocol(Protocol):
     async def __aenter__(self) -> TestClientProtocol: ...
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None: ...
 
 
@@ -315,7 +324,10 @@ class TestAppProtocol(Protocol):
     async def __aenter__(self) -> TestAppProtocol: ...
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None: ...
 
 

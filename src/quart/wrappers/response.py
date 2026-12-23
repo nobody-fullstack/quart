@@ -52,7 +52,10 @@ class ResponseBody(ABC):
 
     @abstractmethod
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         pass
 
@@ -72,7 +75,10 @@ class DataBody(ResponseBody):
         return self
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         pass
 
@@ -112,7 +118,10 @@ class IterableBody(ResponseBody):
         return self
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         if hasattr(self.iter, "aclose"):
             await self.iter.aclose()
@@ -154,7 +163,10 @@ class FileBody(ResponseBody):
         return self
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         await self.file_manager.__aexit__(exc_type, exc_value, tb)
 
@@ -208,7 +220,10 @@ class IOBody(ResponseBody):
         return self
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         return None
 

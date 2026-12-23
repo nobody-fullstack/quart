@@ -69,7 +69,10 @@ class TestHTTPConnection:
         return self
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         if exc_type is not None:
             await self.disconnect()
@@ -128,7 +131,10 @@ class TestWebsocketConnection:
         return self
 
     async def __aexit__(
-        self, exc_type: type, exc_value: BaseException, tb: TracebackType
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
     ) -> None:
         await self.disconnect()
         await self._task
